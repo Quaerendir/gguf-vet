@@ -77,7 +77,7 @@ class TestGguf(Fixtures):
         self.assertIn("GGUF_TAIL_EXECUTABLE", codes(rep, "t.gguf"))
 
     def test_unknown_type_with_appended_pe_is_not_clean(self):
-        # gguf-radar 0.1.1 answers CLEAN here; gguf-vet must not
+        # a tail that cannot be located must never be reported as clean
         self.gg("u.gguf", ttype=99, tail=PE)
         rc, rep = run(str(self.d))
         self.assertEqual(rc, 3)
